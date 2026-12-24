@@ -20,6 +20,10 @@ Browser updates are manual: download each new release from this repository. This
 - Search Arc-style browser commands through Zen's existing command results and UI.
 - Use Zen's top toolbar by default.
 
+## iPhone app
+
+[Zen Mobile](apps/mobile/README.md) is the iPhone app that goes with this fork. It is laid out like Arc Search, wears Zen's colours, logo and Space gradients, and keeps your Spaces in step with Zen on the computer through your Mozilla account. The app is in `apps/mobile` and its Swift packages are in `packages`. It is not in the App Store; build it with Xcode.
+
 ## Development
 
 Read [the agent handoff](personal/HANDOFF.md) and [local release instructions](personal/Releasing.md). The custom app reuses the official released engine and packages source-controlled UI overlays. A full native engine compile is a separate build path.

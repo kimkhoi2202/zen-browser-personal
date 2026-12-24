@@ -1,0 +1,78 @@
+# Xcode project definition. The .xcodeproj is generated (scripts/bootstrap.sh) and not committed.
+name: Zen
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+
+packages:
+  ZenSync:
+    path: ../../packages/ZenSync
+  ZenDesign:
+    path: ../../packages/ZenDesign
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  Zen:
+    type: application
+    platform: iOS
+    sources:
+      - path: Zen
+        excludes:
+          - Resources/Blocklists
+          - Resources/Reader
+      # Copied as folders, so the app finds its files under these names.
+      - path: Zen/Resources/Blocklists
+        type: folder
+        buildPhase: resources
+      - path: Zen/Resources/Reader
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: ZenSync
+      - package: ZenDesign
+    # The bundle ID comes from here, and from Config/Local.xcconfig when it exists.
+    configFiles:
+      Debug: Config/Zen.xcconfig
+      Release: Config/Zen.xcconfig
+    info:
+      path: Zen/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Zen
+        # From the build settings, so scripts/testflight.sh can give every upload its own number.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSupportsIndirectInputEvents: true
+        # A scene delegate instead of SwiftUI's App, so the status bar can follow the page.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        # Pages may still be plain http; the app's own requests stay https-only.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        # Only the system's standard cryptography is used (HTTPS and Firefox Sync decryption).
+        ITSAppUsesNonExemptEncryption: false
+        # Downloads land in the app's Documents folder, which this shows in the Files app.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ZEN_BUNDLE_ID)
+        PRODUCT_NAME: Zen
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic

@@ -1,0 +1,10 @@
+// Settings shared by every build of the app.
+//
+// A bundle ID belongs to one Apple Developer account, so the one here is only a placeholder.
+// Put your own in Local.xcconfig next to this file, which git ignores:
+//
+//     cp Config/Local.xcconfig.example Config/Local.xcconfig
+
+ZEN_BUNDLE_ID = com.example.zenmobile
+
+#include? "Local.xcconfig"

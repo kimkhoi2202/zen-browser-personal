@@ -1,0 +1,4 @@
+// Copy to Local.xcconfig and change it to a bundle ID registered to your own team.
+// Local.xcconfig is ignored by git.
+
+ZEN_BUNDLE_ID = com.yourname.zenmobile
